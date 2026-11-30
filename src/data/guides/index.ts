@@ -9,6 +9,7 @@ import { destinationGuides } from './destinations';
 import { alexandriaSites } from './alexandria-sites';
 import { alexandriaMore } from './alexandria-more';
 import { alexandriaNext } from './alexandria-next';
+import { alexandriaBatch5 } from './alexandria-batch5';
 
 export { GROUPS, GROUP_ORDER } from './types';
 export type { Guide, GuideCopy, GuideSection, GroupKey } from './types';
@@ -24,6 +25,7 @@ export const guides: Guide[] = [
   ...alexandriaSites,
   ...alexandriaMore,
   ...alexandriaNext,
+  ...alexandriaBatch5,
 ];
 
 export function bySlug(slug: string): Guide | undefined {
