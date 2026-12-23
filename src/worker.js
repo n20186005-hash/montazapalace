@@ -1,5 +1,11 @@
 const canonicalHost = 'montazapalace.com';
 const normal = new Set(['/', '/en/', '/cookies/', '/privacy/', '/terms/', '/en/cookies/', '/en/privacy/', '/en/terms/']);
+const framePath = '/analytics-frame/';
+const frameAliases = new Set(['/analytics-frame', '/analytics-frame.html', framePath + 'index', framePath + 'index.html']);
+const frameHeaders = {
+  'Cache-Control': 'no-store, no-transform',
+  'X-Robots-Tag': 'noindex'
+};
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -9,6 +15,22 @@ export default {
       return new Response(null, { status: 308, headers: { Location: url.href } });
     }
     if (request.method !== 'GET' && !head) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    if (frameAliases.has(url.pathname) || (url.pathname === framePath && url.search)) {
+      url.pathname = framePath;
+      url.search = '';
+      return new Response(null, { status: 308, headers: { ...frameHeaders, Location: url.href } });
+    }
+    if (url.pathname === framePath || url.pathname === framePath + 'tag.js') {
+      try {
+        const asset = await env.ASSETS.fetch(new Request(url, { method: 'GET', redirect: 'manual' }));
+        if (asset.ok) {
+          const headers = new Headers(asset.headers);
+          for (const [key, value] of Object.entries(frameHeaders)) headers.set(key, value);
+          return new Response(head ? null : asset.body, { status: asset.status, headers });
+        }
+      } catch {}
+      return new Response(null, { status: 503, headers: frameHeaders });
+    }
     const alias = url.pathname.replace(/index(?:\.html)?$/, '');
     if (normal.has(alias) && alias !== url.pathname) {
       url.pathname = alias; return new Response(null, { status: 308, headers: { Location: url.href } });

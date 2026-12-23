@@ -1,0 +1,86 @@
+---
+import type { Language } from '../data/site';
+
+const { lang, walkHref } = Astro.props as { lang: Language; walkHref: string };
+const en = lang === 'en';
+const tour = 'https://www.viator.com/tours/Alexandria/Alexandria-full-day-trip/d4376-59626P118?pid=P00339361&mcid=42383&medium=link&campaign=montazapalace';
+const forecast = 'https://worldweather.wmo.int/en/city.html?cityId=1268';
+---
+<section class="guide-section" aria-labelledby="gardens-walk">
+  <h2 id="gardens-walk">{en ? 'Explore the gardens on your own' : 'تجوّل في الحدائق بنفسك'}</h2>
+  <p class="section-copy">
+    {en ? 'Use our free walking guide to plan your own route. Check which gate is open and ask the estate staff about current entry fees and rules.' : 'استخدم دليل المشي المجاني لتخطيط مسارك بنفسك. تحقّق من البوابة المفتوحة واسأل العاملين في المنتزه عن رسوم الدخول وقواعده الحالية.'}
+  </p>
+  <ul class="visit-planning-links">
+    <li><a href={walkHref}>{en ? 'See the one-hour walking route' : 'اطّلع على مسار المشي لمدة ساعة'}</a></li>
+    <li><a href={forecast} hreflang="en">{en ? 'Alexandria forecast from the World Meteorological Organization' : 'توقعات الطقس في الإسكندرية من المنظمة العالمية للأرصاد الجوية (بالإنجليزية)'}</a></li>
+  </ul>
+</section>
+<section class="guide-section arch-card tour-option" aria-labelledby="alexandria-tour">
+  <h2 id="alexandria-tour">{en ? 'Optional full-day Alexandria tour' : 'جولة اختيارية ليوم كامل في الإسكندرية'}</h2>
+  <p class="section-copy">
+    {en ? 'Viator lists a paid day tour of Alexandria with an hour at Montazah Gardens. Check the option you select for included entry tickets. For a garden-only visit, check admission with the estate.' : 'تعرض Viator جولة مدفوعة ليوم كامل في الإسكندرية تتضمن ساعة في حدائق المنتزه. راجع الخيار الذي تختاره لمعرفة تذاكر الدخول المشمولة. إذا أردت زيارة الحدائق فقط، فاستفسر عن الدخول من إدارة المنتزه.'}
+  </p>
+  <p class="tour-disclosure" id="tour-commission">
+    {en ? 'We may earn a commission if you book through this link.' : 'قد نحصل على عمولة إذا حجزت عبر هذا الرابط.'}
+  </p>
+  <a class="tour-link" href={tour} rel="sponsored" aria-describedby="tour-commission">
+    {en ? 'See tour options on Viator' : 'اطّلع على خيارات الجولة على Viator'}
+  </a>
+</section>
+
+<style>
+  .visit-planning-links {
+    display: grid;
+    gap: .5rem;
+    line-height: 1.7;
+  }
+
+  .visit-planning-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tour-option {
+    border-radius: 1.4rem;
+  }
+
+  .tour-disclosure {
+    margin-block-end: .5rem;
+  }
+
+  .tour-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 64px;
+    min-inline-size: 280px;
+    max-inline-size: 100%;
+    padding: .75rem 1.25rem;
+    border-radius: 2rem;
+    background: #073f45;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .tour-link:hover {
+    background: #052f33;
+    text-decoration: underline;
+  }
+
+  .tour-link:focus-visible {
+    outline: 3px solid #073f45;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 767px) {
+    .tour-link {
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+  }
+</style>

@@ -13,7 +13,7 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "pnpm build && pnpm dlx wrangler@4.128.0 deploy",
+    "deploy": "pnpm build && pnpm dlx wrangler@4.177.0 deploy",
     "verify:source": "node scripts/verify-source.mjs",
     "photos:fetch": "node scripts/fetch-photos.mjs"
   },

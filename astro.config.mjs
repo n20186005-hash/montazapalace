@@ -9,7 +9,7 @@ export default defineConfig({
   site: site || undefined,
   output: 'static',
   trailingSlash: 'always',
-  integrations: site ? [sitemap({ filter: (page) => !/^\/(?:en\/)?404(?:\/|\.html)?$/.test(new URL(page).pathname) })] : [],
+  integrations: site ? [sitemap({ filter: (page) => !/^\/(?:(?:en\/)?404|analytics-frame)(?:\/|\.html)?$/.test(new URL(page).pathname) })] : [],
   vite: {
     plugins: [tailwindcss()]
   }

@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import GardensVisitOptions from './GardensVisitOptions.astro';
 import NumericText from './NumericText.astro';
 import { SITE, MAP, CHECKED, sources, photos, text } from '../data/site';
 import { GROUPS, bySlug, guideHref, type Guide } from '../data/guides';
@@ -35,6 +36,7 @@ const schema = [
   <div class="content-section"><div class="container-shell guide-layout">
    <article class="guide-body">
     {c.quick && <section class="guide-answer arch-card"><h2>{en ? 'Short answers' : 'إجابات مختصرة'}</h2><dl>{c.quick.map(([label,value])=><div><dt>{label}</dt><dd><NumericText value={value}/></dd></div>)}</dl></section>}
+    {guide.slug === 'gardens' && <GardensVisitOptions lang={lang} walkHref={guideHref('one-hour-walk', lang)}/>}
     {c.sections.map(s=><section class="guide-section"><h2>{s.h}</h2>{s.p?.map(p=><p class="section-copy"><NumericText value={p}/></p>)}{s.list && <ul class="guide-list">{s.list.map(li=><li><NumericText value={li}/></li>)}</ul>}</section>)}
     {c.faq && c.faq.length ? <section class="guide-section"><h2>{en ? 'Frequently asked questions' : 'أسئلة متكررة'}</h2><div class="faq-list">{c.faq.map(([q,a])=><details><summary>{q}</summary><p><NumericText value={a}/></p></details>)}</div></section> : null}
    </article>

@@ -8,4 +8,12 @@
   Cache-Control: no-cache
 
 /analytics.js
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform
+
+/analytics-frame/
+  Cache-Control: no-store, no-transform
+  X-Robots-Tag: noindex
+
+/analytics-frame/*
+  Cache-Control: no-store, no-transform
+  X-Robots-Tag: noindex

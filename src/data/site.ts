@@ -20,7 +20,7 @@ export const text = {
  ar: {
   name: 'قصر المنتزه', title: 'قصر المنتزه بالإسكندرية | مواعيد الزيارة والتذاكر والحدائق', description: 'دليل مستقل لقصر المنتزه وحدائقه: الفرق بين زيارة الحدائق ودخول القصور، مواعيد خرائط Google المؤرخة، كيفية تأكيد التذاكر، والموقع في شرق الإسكندرية.',
   guides: 'الأدلة',
-  positioning: 'دليل سياحي تعليمي مستقل وغير رسمي وغير ربحي؛ لا يمثل إدارة المنتزه أو رئاسة الجمهورية أو أي جهة حكومية.',
+  positioning: 'دليل سياحي تعليمي مستقل وغير رسمي. لا يمثل إدارة المنتزه أو رئاسة الجمهورية أو أي جهة حكومية.',
   nav: ['التعرّف على المنتزه', 'قبل الزيارة', 'الوصول', 'الأسئلة'],
   lead: 'حدائق ساحلية وقصور ملكية سابقة في شرق الإسكندرية. ابدأ بتحديد الجزء الذي ترغب في زيارته؛ وجود القصر داخل المنتزه لا يعني أن غرفه الداخلية متاحة بتذكرة الحدائق.',
   map: 'الموقع على الخريطة', plan: 'خطط لزيارتك', updated: 'مراجعة المعلومات: 4 نوفمبر 2026',
@@ -38,7 +38,7 @@ export const text = {
  en: {
   name: 'Montaza Palace', title: 'Montaza Palace Alexandria | Gardens, Tickets & Visiting Guide', description: 'An independent guide to Montaza Palace and gardens: separate garden visits from palace-interior access, understand dated Maps hours, confirm admission charges and find the Alexandria location.',
   guides: 'Guides',
-  positioning: 'An independent, unofficial, nonprofit educational tourism guide; not the Montaza administration, the Presidency or a government service.',
+  positioning: 'An independent, unofficial educational tourism guide. We do not represent the Montaza administration, the Presidency or any government service.',
   nav: ['About Montaza', 'Before visiting', 'Getting there', 'Questions'],
   lead: 'Coastal gardens and former royal palaces in eastern Alexandria. Decide which part you want to visit first: a palace standing inside the grounds does not mean its rooms are included in garden admission.',
   map: 'Find the location', plan: 'Plan your visit', updated: 'Information checked: 4 November 2026',
